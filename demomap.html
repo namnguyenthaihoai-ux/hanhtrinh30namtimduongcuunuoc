@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chặng 1: Hành trình Bác Hồ (1911)</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+    .popup-content {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .popup-content h3 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      color: #b30000;
+    }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  // Khởi tạo bản đồ (map sáng, dễ nhìn)
+  var map = L.map('map').setView([20, 30], 3);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  // Dữ liệu các mốc CHẶNG 1
+  var locations = [
+    {
+      name: "Cảng Nhà Rồng – Sài Gòn",
+      coords: [10.768, 106.706],
+      content: `
+        <div class="popup-content">
+          <h3>Ngày 5/6/1911</h3>
+          Nguyễn Tất Thành (tên gọi Văn Ba) rời cảng Sài Gòn trên tàu
+          <b>Amiral Latouche Tréville</b>, làm phụ bếp.<br>
+          Mở đầu hành trình ra đi tìm con đường cứu nước.
+        </div>
+      `
+    },
+    {
+      name: "Singapore",
+      coords: [1.3521, 103.8198],
+      content: `
+        <div class="popup-content">
+          <h3>Ngày 8/6/1911</h3>
+          Tàu Amiral Latouche Tréville cập cảng Singapore trong hành trình
+          từ châu Á sang châu Âu.
+        </div>
+      `
+    },
+    {
+      name: "Colombo – Sri Lanka",
+      coords: [6.9271, 79.8612],
+      content: `
+        <div class="popup-content">
+          <h3>Ngày 14/6/1911</h3>
+          Tàu ghé Colombo (Sri Lanka), tiếp tục hành trình dài ngày trên biển.
+        </div>
+      `
+    },
+    {
+      name: "Port Said – Ai Cập",
+      coords: [31.2653, 32.3019],
+      content: `
+        <div class="popup-content">
+          <h3>Ngày 30/6/1911</h3>
+          Tàu đến Port Said – cửa ngõ quan trọng nối Địa Trung Hải
+          với Biển Đỏ.
+        </div>
+      `
+    },
+    {
+      name: "Marseille – Pháp",
+      coords: [43.2965, 5.3698],
+      content: `
+        <div class="popup-content">
+          <h3>Ngày 6/7/1911</h3>
+          Tàu cập cảng Marseille, miền Nam nước Pháp.
+          Lần đầu Nguyễn Tất Thành đặt chân tới châu Âu.
+        </div>
+      `
+    },
+    {
+      name: "Le Havre – Pháp",
+      coords: [49.4944, 0.1079],
+      content: `
+        <div class="popup-content">
+          <h3>Ngày 15/7/1911</h3>
+          Nguyễn Tất Thành đến Le Havre, làm nghề giúp việc làm vườn
+          tại Saint Andres (ngoại ô thành phố cảng).<br>
+          Qua đó, Người hiểu rõ sự phân hóa xã hội trong xã hội Pháp.
+        </div>
+      `
+    }
+  ];
+
+  // Thêm marker vào map
+  locations.forEach(function(place) {
+    var marker = L.marker(place.coords).addTo(map);
+    marker.bindPopup(place.content);
+
+    marker.on('click', function () {
+      map.setView(place.coords, 6);
+    });
+  });
+</script>
+
+</body>
+</html>
